@@ -159,7 +159,7 @@ class PoTokenHelper(val context: Context) {
         ) {
 
             override fun deliverResponse(response: GetPoIntegrityTokenResponse?) {
-                Log.d(TAG, "PoTokenHelper postPoTokenForGms response: $response")
+                Log.d(TAG, "PoTokenHelper postPoTokenForGms response received")
                 future.onResponse(response)
             }
 
@@ -200,14 +200,8 @@ class PoTokenHelper(val context: Context) {
     }
 
     suspend fun callPoToken(packageName: String, inputData: ByteArray): ByteArray = poTokenMutex.withLock {
-        // RE changes start
-        if (!PO_TOKEN_SERVICE_ENABLED) {
-            Log.d(TAG, "callPoToken: PoToken service is disabled")
-            // Same empty result as a failed token request.
-            return@withLock PoTokenResultWrap().encode()
-        }
-        // RE changes end
-
+        require(packageName.isNotBlank()) { "packageName must not be blank" }
+        require(inputData.isNotEmpty()) { "inputData must not be empty" }
         var tokenInfo = poTokenStore.loadUsedIntegrityTokenInfo()
         val lastUpdateTime = poTokenStore.getLastUpdateTime()
         val flag = poTokenStore.getIntervalFlag()
@@ -260,6 +254,7 @@ class PoTokenHelper(val context: Context) {
             accessTokenLimitIntervalCount = nextAccessTokenLimitIntervalCount
             lastIntervalTriggerTime = nextLastIntervalTriggerTime
             nextIntervalFlag?.let { poTokenStore.updateIntervalFlag(it) }
+            poTokenStore.saveLastIntervalTriggerTime(nextLastIntervalTriggerTime)
             if (updateAccessTime) {
                 poTokenStore.updateLastUpdateTime()
             }
@@ -323,7 +318,7 @@ class PoTokenHelper(val context: Context) {
             "buildPoToken -> token data is missing or empty"
         }
         val keySet = KeySet.ADAPTER.decode(Base64.decode(keySetStr, Base64.DEFAULT))
-        Log.d(TAG, "buildPoToken: keySetStr: $keySetStr tokenDesc: $tokenDesc tokenBackup: $tokenBackup")
+        Log.d(TAG, "buildPoToken: building token from stored integrity info")
 
         val poTokenInfoData: ByteArray = PoTokenInfo(
             inputData = inputData.toByteString(),

@@ -61,13 +61,10 @@ class PoTokensServiceImpl(
                 val bytes = helper.callPoToken(packageName, bArr)
                 Log.d(TAG, "responseStatusToken result: ${bytes.size}")
                 call.responseToken(Status.SUCCESS, PoToken(bytes))
-            // RE changes start
             }.onFailure { e ->
-                // Always answer, so the caller never waits forever for a token
-                Log.w(TAG, "responseStatusToken failed", e)
-                runCatching { call.responseToken(Status(CommonStatusCodes.INTERNAL_ERROR), null) }
+                Log.e(TAG, "responseStatusToken failed: ${e.message}", e)
+                call.responseToken(Status(CommonStatusCodes.ERROR), PoToken(emptyByteArray()))
             }
-            // RE changes end
             Log.d(TAG, "responseStatusToken end")
         }
     }
