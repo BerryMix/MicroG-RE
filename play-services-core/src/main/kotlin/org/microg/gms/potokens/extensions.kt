@@ -28,8 +28,9 @@ const val KEY_UPDATE_TIME = "update_time"
 
 const val KEY_USED_INTEGRITY_TOKEN_INFO = "used_integrity_token_info"
 const val KEY_USED_INTEGRITY_TOKEN_INFO_ENCRYPTED = "used_integrity_token_info_encrypted"
+const val KEY_PO_TOKEN_WINDOW_STATE_VERSION = "po_token_window_state_version"
 const val KEY_LAST_INTERVAL_TRIGGER_TIME = "po_token_last_interval_trigger_time"
-const val PO_TOKEN_EXPIRATION_TIME = 7L // days
+const val PO_TOKEN_EXPIRATION_TIME = 12 * 60 * 60 * 1000L // 12 hours
 
 const val PO_TOKEN_ACCESS_LIMIT_TIME = 15 * 1000L
 const val PO_TOKEN_ACCESS_LIMIT_COUNT = 2

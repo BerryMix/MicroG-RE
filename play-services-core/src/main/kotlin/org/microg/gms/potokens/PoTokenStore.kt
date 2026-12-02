@@ -10,10 +10,6 @@ import android.content.SharedPreferences
 import com.google.android.gms.BuildConfig
 import androidx.core.content.edit
 
-private const val KEY_PO_TOKEN_WINDOW_STATE_VERSION = "po_token_window_state_version"
-private const val KEY_LAST_INTERVAL_TRIGGER_TIME = "po_token_last_interval_trigger_time"
-private const val PO_TOKEN_EXPIRATION_TIME = 7 * 24 * 60 * 60 * 1000L // 7 days
-
 class PoTokenStore(private val context: Context) {
 
     private val sp: SharedPreferences =
