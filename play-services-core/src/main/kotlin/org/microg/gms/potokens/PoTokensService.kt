@@ -63,7 +63,7 @@ class PoTokensServiceImpl(
                 call.responseToken(Status.SUCCESS, PoToken(bytes))
             }.onFailure { e ->
                 Log.e(TAG, "responseStatusToken failed: ${e.message}", e)
-                call.responseToken(Status(CommonStatusCodes.ERROR), PoToken(emptyByteArray()))
+                call.responseToken(Status(CommonStatusCodes.ERROR), PoToken(byteArrayOf()))
             }
             Log.d(TAG, "responseStatusToken end")
         }
